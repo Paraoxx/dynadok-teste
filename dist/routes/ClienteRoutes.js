@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ClienteController_1 = require("../controllers/ClienteController");
+const ClienteUseCase_1 = require("../usecases/ClienteUseCase");
+const ClienteRepository_1 = require("../repositories/ClienteRepository");
+const repo = new ClienteRepository_1.ClienteRepository();
+const useCase = new ClienteUseCase_1.ClienteUseCase(repo);
+const controller = new ClienteController_1.ClienteController(useCase);
+const router = (0, express_1.Router)();
+router.post("/", controller.create);
+router.put("/:id", controller.update);
+router.get("/:id", controller.getById);
+router.get("/", controller.list);
+exports.default = router;

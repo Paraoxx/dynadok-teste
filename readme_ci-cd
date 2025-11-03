@@ -1,0 +1,46 @@
+CI/CD - Demonstração de Pipeline
+
+# Passo 1: Preparar ambiente
+Antes de iniciar, verifique se você possui node.js e npm instalados na sua máquina, pois serão utilizados para rodar build e testes.
+
+# Passo 2: Estrutura do pipeline
+O pipeline automatiza as seguintes etapas:
+
+Checkout do código: clona o repositório.
+
+Instalação de dependências: npm install.
+
+Execução dos testes unitários: npm test.
+
+(Opcional) Build da aplicação.
+
+# Passo 3: Exemplo de configuração (GitHub Actions)
+Arquivo: .github/workflows/ci.yml
+
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test
+
+
+# Passo 4: Observações
+
+Este pipeline seria demonstrativo, não é necessário executá-lo para a avaliação do teste.
+
+Pode ser adaptado para outras ferramentas de CI/CD .
+
+Garante que cada alteração no código seja validada antes de ser mergeada na branch principal.
